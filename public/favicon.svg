@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <!-- Background circle -->
+  <circle cx="60" cy="60" r="56" fill="#f0f2ee" stroke="#222b24" stroke-width="4"/>
+  <!-- MIBBO Body & Head -->
+  <!-- Tiny stubby legs -->
+  <path d="M 44 88 L 44 100 A 4 4 0 0 0 52 100 L 52 88" fill="#91ada0" stroke="#222b24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 68 88 L 68 100 A 4 4 0 0 0 76 100 L 76 88" fill="#91ada0" stroke="#222b24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny body -->
+  <path d="M 40 76 C 40 88, 80 88, 80 76 Z" fill="#91ada0" stroke="#222b24" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Irregular blob head -->
+  <path d="M 28 54 C 24 36, 42 22, 60 22 C 78 22, 96 34, 94 52 C 92 70, 78 76, 60 76 C 40 76, 30 68, 28 54 Z" fill="#9db6a8" stroke="#222b24" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Dot eyes -->
+  <circle cx="48" cy="48" r="3.5" fill="#222b24"/>
+  <circle cx="70" cy="48" r="3.5" fill="#222b24"/>
+  <!-- Tiny straight mouth -->
+  <line x1="56" y1="56" x2="62" y2="56" stroke="#222b24" stroke-width="3" stroke-linecap="round"/>
+</svg>
