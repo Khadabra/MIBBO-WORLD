@@ -32,6 +32,18 @@
   }
 }
 
+/* Subtle fade for MIBBO LOG entry changes */
+@keyframes mibboLogFade {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .animate-mibbo-float {
   animation: mibboFloat 4s ease-in-out infinite;
 }
@@ -41,9 +53,14 @@
   animation: mibboBlink 5s ease-in-out infinite;
 }
 
+.animate-mibbo-log-fade {
+  animation: mibboLogFade 0.3s ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-mibbo-float,
-  .animate-mibbo-blink {
+  .animate-mibbo-blink,
+  .animate-mibbo-log-fade {
     animation: none;
   }
 }

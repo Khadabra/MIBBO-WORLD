@@ -4,6 +4,7 @@ import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
 import { WorldSection } from './components/WorldSection';
 import { RuleSection } from './components/RuleSection';
+import { MibboLog } from './components/MibboLog';
 import { EnterSection } from './components/EnterSection';
 import { Footer } from './components/Footer';
 
@@ -16,6 +17,7 @@ export const App: React.FC = () => {
         <AboutSection />
         <WorldSection />
         <RuleSection />
+        <MibboLog />
         <EnterSection />
       </main>
       <Footer />
