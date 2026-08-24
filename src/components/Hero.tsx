@@ -17,7 +17,7 @@ export const Hero: React.FC = () => {
   const [quoteIndex, setQuoteIndex] = useState(0);
   const [isPoked, setIsPoked] = useState(false);
 
-  const handlePoke = (e?: React.MouseEvent | React.KeyboardEvent) => {
+  const handlePoke = (e?: React.MouseEvent) => {
     if (e) {
       e.stopPropagation();
     }
@@ -26,13 +26,6 @@ export const Hero: React.FC = () => {
     setTimeout(() => {
       setIsPoked(false);
     }, 220);
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      handlePoke(e);
-    }
   };
 
   return (
@@ -93,7 +86,6 @@ export const Hero: React.FC = () => {
               <button
                 type="button"
                 onClick={handlePoke}
-                onKeyDown={handleKeyDown}
                 className="absolute -top-5 right-2 sm:right-6 z-20 bg-white border-2 border-[#ccd5ce] px-4 py-2 rounded-2xl rounded-bl-sm shadow-sm flex items-center gap-2 cursor-pointer transition-all hover:scale-105 active:scale-95 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9bb5a7]"
                 aria-label={`MIBBO thought: "${DEADPAN_REACTIONS[quoteIndex]}". Click to poke.`}
                 id="hero-poke-bubble"
@@ -113,7 +105,6 @@ export const Hero: React.FC = () => {
               <button
                 type="button"
                 onClick={handlePoke}
-                onKeyDown={handleKeyDown}
                 className={`w-full group cursor-pointer bg-[#eef3ef] border-2 border-[#d4ded7] rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9bb5a7] ${
                   isPoked ? 'scale-[0.98] border-[#9bb5a7] bg-[#e5ece7]' : 'hover:border-[#b4c4b8]'
                 }`}

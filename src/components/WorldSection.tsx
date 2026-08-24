@@ -11,10 +11,10 @@ export const WorldSection: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-2xl mb-16 space-y-3">
           <span className="text-xs uppercase tracking-widest font-mono-mibbo text-[#5a6c60]">
-            the universe
+            the environment
           </span>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#141c16]">
-            welcome to MIBBO WORLD.
+            the world around MIBBO.
           </h2>
           <p className="text-base sm:text-lg text-[#47574d] leading-relaxed">
             A mostly normal world where things are slightly wrong. The internet gets louder. The situations get stranger. MIBBO remains MIBBO.
@@ -31,6 +31,8 @@ export const WorldSection: React.FC = () => {
                   src={irlImage}
                   alt="MIBBO in an everyday coffee shop setting, calm and observant"
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover hover:scale-102 transition-transform duration-300"
                 />
               </div>
@@ -57,6 +59,8 @@ export const WorldSection: React.FC = () => {
                   src={waitingImage}
                   alt="MIBBO waiting patiently in a quiet lobby while the world rushes around him"
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover hover:scale-102 transition-transform duration-300"
                 />
               </div>
@@ -83,6 +87,8 @@ export const WorldSection: React.FC = () => {
                   src={internetImage}
                   alt="MIBBO standing peaceful amidst swirling internet chaos and notification icons"
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover hover:scale-102 transition-transform duration-300"
                 />
               </div>

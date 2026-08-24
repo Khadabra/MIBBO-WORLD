@@ -3,6 +3,6 @@
   "description": "The official home of MIBBO — a weird little guy living calmly in a chaotic internet.",
   "requestFramePermissions": [],
   "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+    "MIBBO WORLD character and community website"
   ]
 }

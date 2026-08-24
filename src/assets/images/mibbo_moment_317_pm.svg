@@ -1,0 +1,24 @@
+<svg width="800" height="1000" viewBox="0 0 800 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="1000" fill="#F5F8F4"/>
+  <rect x="120" y="180" width="560" height="620" rx="28" fill="#EDF3EF" stroke="#1A221D" stroke-width="6"/>
+  <rect x="170" y="240" width="140" height="100" rx="18" fill="#D9E7DF" stroke="#1A221D" stroke-width="6"/>
+  <circle cx="195" cy="286" r="18" fill="#9BB5A7"/>
+  <path d="M204 286L220 286M195 274V258M195 314V330M181 286H165M225 286H209" stroke="#1A221D" stroke-width="5" stroke-linecap="round"/>
+  <rect x="380" y="240" width="220" height="100" rx="18" fill="#D9E7DF" stroke="#1A221D" stroke-width="6"/>
+  <path d="M430 279H522" stroke="#1A221D" stroke-width="8" stroke-linecap="round"/>
+  <path d="M430 303H500" stroke="#1A221D" stroke-width="8" stroke-linecap="round"/>
+  <rect x="180" y="420" width="440" height="220" rx="26" fill="#E2EBE4" stroke="#1A221D" stroke-width="6"/>
+  <path d="M262 534H522" stroke="#1A221D" stroke-width="7" stroke-linecap="round"/>
+  <path d="M262 566H484" stroke="#1A221D" stroke-width="7" stroke-linecap="round"/>
+  <g transform="translate(320 540)">
+    <ellipse cx="65" cy="155" rx="118" ry="18" fill="#1A221D" fill-opacity="0.08"/>
+    <path d="M0 110C0 70 54 34 113 34C165 34 214 58 214 112C214 160 174 196 113 196C53 196 0 165 0 110Z" fill="#9BB5A7" stroke="#1A221D" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M32 68C62 52 94 50 132 63C106 56 79 58 32 68Z" fill="#B0C7B8" fill-opacity="0.55"/>
+    <circle cx="80" cy="110" r="9" fill="#1A221D"/>
+    <circle cx="146" cy="110" r="9" fill="#1A221D"/>
+    <line x1="91" y1="141" x2="132" y2="141" stroke="#1A221D" stroke-width="8" stroke-linecap="round"/>
+    <path d="M72 190L72 226C72 233 84 233 84 226V190Z" fill="#8CA699" stroke="#1A221D" stroke-width="7"/>
+    <path d="M144 190L144 226C144 233 156 233 156 226V190Z" fill="#8CA699" stroke="#1A221D" stroke-width="7"/>
+    <path d="M60 170C73 192 90 206 112 206C131 206 149 190 159 170Z" fill="#8CA699" stroke="#1A221D" stroke-width="8" stroke-linejoin="round"/>
+  </g>
+</svg>

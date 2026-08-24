@@ -5,7 +5,9 @@ import { AboutSection } from './components/AboutSection';
 import { WorldSection } from './components/WorldSection';
 import { RuleSection } from './components/RuleSection';
 import { MibboLog } from './components/MibboLog';
-import { EnterSection } from './components/EnterSection';
+import { MibboMoments } from './components/MibboMoments';
+import { MibboWorldSection } from './components/MibboWorldSection';
+import { JoinMibboSection } from './components/JoinMibboSection';
 import { Footer } from './components/Footer';
 
 export const App: React.FC = () => {
@@ -18,7 +20,9 @@ export const App: React.FC = () => {
         <WorldSection />
         <RuleSection />
         <MibboLog />
-        <EnterSection />
+        <MibboMoments />
+        <MibboWorldSection />
+        <JoinMibboSection />
       </main>
       <Footer />
     </div>

@@ -1,9 +1,33 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X as CloseIcon, ArrowUpRight } from 'lucide-react';
 import { MibboSvg } from './MibboSvg';
 
 export const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+
+  useEffect(() => {
+    if (wasOpen.current && !isOpen) {
+      menuTriggerRef.current?.focus();
+    }
+    wasOpen.current = isOpen;
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [isOpen]);
 
   return (
     <header className="sticky top-0 z-50 bg-[#f7f7f4]/90 backdrop-blur-md border-b border-[#e5e9e3] transition-all">
@@ -26,7 +50,7 @@ export const Navbar: React.FC = () => {
         </a>
 
         {/* Desktop Navigation Links — Following Blueprint Section 4 */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#4a584f]">
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8 text-sm font-medium text-[#4a584f]">
           <a
             href="#about"
             className="hover:text-[#1a221d] transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9bb5a7] rounded"
@@ -42,11 +66,18 @@ export const Navbar: React.FC = () => {
             WORLD
           </a>
           <a
-            href="#rule"
+            href="#log"
             className="hover:text-[#1a221d] transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9bb5a7] rounded"
-            id="nav-rule-link"
+            id="nav-log-link"
           >
-            THE RULE
+            LOG
+          </a>
+          <a
+            href="#moments"
+            className="hover:text-[#1a221d] transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9bb5a7] rounded"
+            id="nav-moments-link"
+          >
+            MOMENTS
           </a>
         </nav>
 
@@ -59,7 +90,7 @@ export const Navbar: React.FC = () => {
             className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold text-[#1a221d] bg-[#ebf0ec] hover:bg-[#dbe4dd] active:bg-[#cdd8d0] border border-[#d6dfd7] rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9bb5a7]"
             id="nav-x-button"
           >
-            <span>@mibbo_world</span>
+            <span>X</span>
             <ArrowUpRight className="w-3.5 h-3.5 text-[#5e6e63]" />
           </a>
         </div>
@@ -67,9 +98,11 @@ export const Navbar: React.FC = () => {
         {/* Mobile menu trigger */}
         <button
           type="button"
-          onClick={() => setIsOpen(!isOpen)}
+          ref={menuTriggerRef}
+          onClick={() => setIsOpen((open) => !open)}
           aria-expanded={isOpen}
-          aria-label="Toggle navigation menu"
+          aria-controls="mobile-navigation"
+          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
           className="md:hidden p-2 text-[#2d3a31] hover:bg-[#ebf0ec] rounded-lg border border-[#dae2dc] transition-colors"
           id="nav-mobile-toggle"
         >
@@ -79,7 +112,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="md:hidden bg-[#f7f7f4] border-b border-[#e5e9e3] px-4 pt-3 pb-5 space-y-3">
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="md:hidden bg-[#f7f7f4] border-b border-[#e5e9e3] px-4 pt-3 pb-5 space-y-3">
           <a
             href="#about"
             onClick={() => setIsOpen(false)}
@@ -95,11 +128,18 @@ export const Navbar: React.FC = () => {
             WORLD
           </a>
           <a
-            href="#rule"
+            href="#log"
             onClick={() => setIsOpen(false)}
             className="block px-3 py-2 rounded-md text-sm font-medium text-[#2d3a31] hover:bg-[#ebf0ec]"
           >
-            THE RULE
+            LOG
+          </a>
+          <a
+            href="#moments"
+            onClick={() => setIsOpen(false)}
+            className="block px-3 py-2 rounded-md text-sm font-medium text-[#2d3a31] hover:bg-[#ebf0ec]"
+          >
+            MOMENTS
           </a>
           <div className="pt-2 border-t border-[#e5e9e3]">
             <a
@@ -108,11 +148,11 @@ export const Navbar: React.FC = () => {
               rel="noopener noreferrer"
               className="flex items-center justify-between w-full px-3.5 py-2.5 text-sm font-semibold text-[#1a221d] bg-[#ebf0ec] hover:bg-[#dbe4dd] border border-[#d6dfd7] rounded-lg"
             >
-              <span>follow @mibbo_world on X</span>
+              <span>X</span>
               <ArrowUpRight className="w-4 h-4 text-[#5e6e63]" />
             </a>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

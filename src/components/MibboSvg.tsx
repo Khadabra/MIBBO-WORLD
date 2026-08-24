@@ -97,8 +97,9 @@ export const MibboSvg: React.FC<MibboSvgProps> = ({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="w-full h-full select-none transition-all duration-300"
-        role="img"
-        aria-label="MIBBO character illustration"
+        role={isInteractive ? 'img' : undefined}
+        aria-label={isInteractive ? 'MIBBO character illustration' : undefined}
+        aria-hidden={!isInteractive}
       >
         {/* Soft shadow on floor */}
         <ellipse
